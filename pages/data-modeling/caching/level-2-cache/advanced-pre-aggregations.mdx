@@ -135,7 +135,7 @@ Learn more about indexes [here](https://cube.dev/docs/product/data-modeling/refe
 
 - Cube cannot join cubes from different data sources in SQL. Use `rollup_join` to join their pre-aggregations in Cube Store. For example, you might have products in [PostgreSQL](/data/credentials#postgres) and orders in [MotherDuck](/data/credentials#motherduck).
 
-- All pre-aggregations so far have been of type rollup (which is the default pre-aggregation type). Cube also supports `rollup_join`, which combines data from two or more rollups coming from different data sources.
+- All pre-aggregations so far have been of type rollup (which is the default pre-aggregation type). Cube also supports `rollup_join`, which combines data from two rollups coming from different data sources.
 
 - `rollup_join` joins pre-aggregated data inside [cube store](https://cube.dev/docs/product/deployment#cube-store), so you can query it together efficiently.
 
@@ -282,6 +282,13 @@ cubes:
     
 <Callout emoji="💡">
   `rollup_join` is an ephemeral pre-aggregation. It uses the referenced pre-aggregations at query time, so freshness is controlled by them, not the rollup_join itself.
+</Callout>
+
+<Callout emoji="⚠️">
+  **Limitations of `rollup_join` (Preview in Cube v1.3):**
+  - It joins exactly two rollups.
+  - At most one of the two rollups can be partitioned. Keep the other one small (under about 1 million rows).
+  - Do not set `scheduled_refresh` on the `rollup_join` itself. Cube returns an error.
 </Callout>
 
 - Notice that we’ve set the `refresh_key` to **1 hour** on both referenced pre-aggregations (`products_preagg` and `orders_preagg`) to keep the data up to date. Learn more about refreshing pre-aggregations [here](/data-modeling/caching/level-2-cache/pre-aggregations#refreshing-pre-aggregations).

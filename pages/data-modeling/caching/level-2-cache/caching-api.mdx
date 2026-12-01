@@ -82,3 +82,5 @@ If you load a dashboard using a security token containing a security context tha
 Each time you call this it will **override** the previous settings. For example, if you want to stop a security context from refreshing, just call the API again with all security contexts except the one you want to stop. If you omit `scheduledRefreshContexts`, the existing security contexts are kept and only `embeddables` and `roles` are updated.
 
 To read the current settings, call `GET /api/v1/caching/refresh-contexts`. To read, replace or delete the settings of one environment only, call `GET`, `PUT` or `DELETE` on `/api/v1/caching/refresh-contexts/environments/{environment}`.
+
+Each request can contain up to 300 `scheduledRefreshContexts` (for the per-environment `PUT`, up to 300 for that environment). If you send more, the API returns `400 Bad Request` with the error code `BUILDER-996`. [Contact us](mailto:support@embeddable.com) if you need a higher limit.

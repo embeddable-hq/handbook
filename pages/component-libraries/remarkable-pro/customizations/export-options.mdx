@@ -198,10 +198,15 @@ Each Remarkable Pro chart has a **Menu options** input (under **Component Settin
 
 The list of values shown in the **Menu options** input comes from Remarkable Pro’s `exportOption` type. If you add a custom option to the theme (like `json` above), also register its value so it can be selected in the Builder:
 
+Create a type file in your repo, for example `src/embeddable.com/types/ExportOption.type.emb.ts`:
+
 ```ts
-// src/components/types/ExportOption.type.emb.ts
+import { defineOption } from '@embeddable.com/core';
+import { ExportOptionType } from '@embeddable.com/remarkable-pro';
 
 defineOption(ExportOptionType, 'json');
 ```
+
+Do not call `defineType` again: Remarkable Pro already defines the type.
 
 Learn more about type options in [Defining Custom Types](/component-libraries/build-components/custom-types#the-defineoption-function).

@@ -810,15 +810,6 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.1.11",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.1.11",
     "notes": [
-      "Internal maintenance release."
-    ]
-  },
-  {
-    "version": "v0.1.10",
-    "date": "2026-02-17",
-    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.1.10",
-    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.1.10",
-    "notes": [
       "Added `HorizontalDivider` component."
     ]
   },
@@ -1075,15 +1066,7 @@
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.0.10",
     "notes": [
       "Improved KPI chart resize behavior.",
-      "Improved KPI chart configuration."
-    ]
-  },
-  {
-    "version": "v0.0.9",
-    "date": "2025-12-11",
-    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.0.9",
-    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.0.9",
-    "notes": [
+      "Improved KPI chart configuration.",
       "Updated Remarkable UI library version."
     ]
   },

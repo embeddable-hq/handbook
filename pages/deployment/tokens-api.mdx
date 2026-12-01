@@ -175,6 +175,10 @@ Export tokens and normal embedding tokens are **not interchangeable**:
   Create a fresh token with `export: true` for each export, and use your normal tokens for embedding. Learn more in the [Dashboard Export API](/deployment/dashboard-export) guide.
 </Callout>
 
+## Restricting the token endpoint by IP
+
+You can restrict token requests to the IP addresses or CIDR ranges of your servers. [Contact us](mailto:support@embeddable.com) to set up this allowlist for your workspace. When an allowlist is set, a request from any other IP address gets `403 Forbidden` with the error code `BUILDER-157`, and no token is created.
+
 ## Testing Security Contexts
 
 If you’re relying on `securityContext` in your data models, you’ll want to **test** them in Embeddable’s no-code builder. You can easily do this by creating [presets](/data-modeling/row-level-security/sql-based-security#testing-your-sql-based-security).

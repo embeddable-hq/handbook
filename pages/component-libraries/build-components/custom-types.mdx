@@ -123,10 +123,14 @@ As an example, if you wanted to add `Last three weeks` as an option to the nativ
 import { defineOption } from '@embeddable.com/core';
 
 defineOption('timeRange', {
-  relativeTimeString: 'last 3 weeks',
+  relativeTimeString: 'Last 3 weeks',
   name: 'Last three weeks'
 });
 ```
+
+<Callout emoji="💡">
+  Remarkable Pro charts and date pickers match `relativeTimeString` exactly (case-sensitive) against the date ranges in the theme. To use a new range in those components, also add it to the theme. See [Date ranges](/component-libraries/remarkable-pro/customizations/date-ranges).
+</Callout>
 
 You don't need to import this type into your components the way you would with a true custom type, as it's just an additional option on the existing `timeRange` type.  Once defined, it will be available in any dropdowns of the `timeRange` type across your Embeddable builder (e.g. Variable builder, component inputs, etc.)
 
