@@ -109,7 +109,6 @@ for (const file of await globby('pages/**/*.{md,mdx}')) {
   const { data, content } = matter(await fs.readFile(file, 'utf8'))
   const { order, title, external } = await sidebarInfo(route)
   if (external) continue // top-bar links to other sites (contact, roadmap)
-  if (route === '/self-serve/custom-canvas') continue // redirects to its introduction page
   const h1 = /^#\s+(.+)$/m.exec(content)?.[1]
   pages.push({
     route,
