@@ -39,6 +39,10 @@ export default defineConfig({
 });
 ```
 
+<Callout emoji="⚠️">
+  `region` is case-sensitive. Use uppercase `US` or `EU`. A lowercase value (for example `'eu'`) causes a type error, and the dev server does not start.
+</Callout>
+
 ### Embedding Script Tag
 
 When [embedding](/deployment/embedding), you'll also need to add the correct preconnect and `<script>` tag to your page's `<head>`:
