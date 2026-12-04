@@ -17,7 +17,21 @@ const HEADER = `# Embeddable
 
 This file lists every page of the Embeddable documentation. All pages in one file: ${SITE}/llms-full.txt
 Index of the marketing site (product, pricing, security, comparisons): https://embeddable.com/llms.txt
+Index of EmKit, the Remarkable Pro components as a standalone open-source (MIT) React library for apps that bring their own data: https://emkit.embeddable.com/llms.txt
 `
+
+// Other sites listed in llms.txt right after a docs page they belong beside. They are not pages of
+// these docs, so the page walk below never finds them. The build fails if the page is gone.
+const RELATED = {
+  '/component-libraries/remarkable-pro/introduction': [
+    {
+      title: 'EmKit',
+      url: 'https://emkit.embeddable.com/index.md',
+      description:
+        'The same components outside Embeddable: an open-source (MIT) React library you pass your own rows to (`npm install em-kit`). Its own index: https://emkit.embeddable.com/llms.txt',
+    },
+  ],
+}
 
 const readJson = async (file) => {
   try {
@@ -151,7 +165,11 @@ for (const name of names) {
   llms += `\n## ${name}\n\n`
   for (const page of sections.get(name)) {
     llms += `- [${page.title}](${url(page)})${page.description ? `: ${page.description}` : ''}\n`
+    for (const link of RELATED[page.route] ?? []) llms += `- [${link.title}](${link.url}): ${link.description}\n`
   }
+}
+for (const route of Object.keys(RELATED)) {
+  if (!pages.some((page) => page.route === route)) throw new Error(`RELATED: no docs page at ${route}`)
 }
 
 const full = pages
