@@ -62,7 +62,7 @@ module.exports = withNextra({
       {
         source: "/self-serve/custom-canvas",
         destination: "/self-serve/custom-canvas/introduction",
-        permanent: true,
+        statusCode: 301,
       },
       {
         source: "/component-libraries/remarkable-pro/styling/token-reference",
