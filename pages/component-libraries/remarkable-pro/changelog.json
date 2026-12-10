@@ -24,7 +24,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.2",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.15.2",
     "notes": [
-      "Fixed a browser freeze on grouped line charts when the data contains an outlier date far in the future. Gap filling is now skipped when it would generate more than 20,000 buckets, and per-group value lookups are indexed instead of scanned."
+      "Fixed a browser freeze on grouped line charts when the data contains an outlier date far in the future. Gap filling is now skipped when it would create more than 20,000 buckets, and per-group value lookups are faster."
     ]
   },
   {
@@ -33,7 +33,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.1",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.15.1",
     "notes": [
-      "Weekly charts now correctly display data when the database week starts on a day other than Monday (e.g. Snowflake `WEEK_START = 7`). A new `weekStartsOn` theme setting (`theme.defaults.weekStartsOn`, where `0` is Sunday) lets you align the chart's week boundaries with the database — the default remains Monday so existing charts are unaffected. Week click-to-filter now covers exactly 7 days from the clicked bucket, regardless of which day the week starts on."
+      "Weekly charts now correctly display data when the database week starts on a day other than Monday (e.g. Snowflake `WEEK_START = 7`). The week start is taken automatically from the returned data, so you do not need to set anything. Week click-to-filter now covers exactly 7 days from the clicked bucket, regardless of which day the week starts on."
     ]
   },
   {
@@ -406,7 +406,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.3.11",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.3.11",
     "notes": [
-      "Added an `ignoreEmptyData` boolean sub-input to time dimensions across all time-series chart components (bar, line, area, combo, heatmap, and pivot table charts). When enabled, dates with no data are omitted from the chart rather than being gap-filled with empty data points — useful for sparse datasets where gap-filling would produce misleading zero-value intervals."
+      "Added an `ignoreEmptyDate` boolean sub-input to time dimensions across all time-series chart components (bar, line, area, combo, heatmap, and pivot table charts). When enabled, dates with no data are omitted from the chart rather than being gap-filled with empty data points — useful for sparse datasets where gap-filling would produce misleading zero-value intervals."
     ]
   },
   {
@@ -829,15 +829,6 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.1.11",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.1.11",
     "notes": [
-      "Internal maintenance release."
-    ]
-  },
-  {
-    "version": "v0.1.10",
-    "date": "2026-02-17",
-    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.1.10",
-    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.1.10",
-    "notes": [
       "Added `HorizontalDivider` component."
     ]
   },
@@ -1094,15 +1085,7 @@
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.0.10",
     "notes": [
       "Improved KPI chart resize behavior.",
-      "Improved KPI chart configuration."
-    ]
-  },
-  {
-    "version": "v0.0.9",
-    "date": "2025-12-11",
-    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.0.9",
-    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.0.9",
-    "notes": [
+      "Improved KPI chart configuration.",
       "Updated Remarkable UI library version."
     ]
   },
