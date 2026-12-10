@@ -61,7 +61,7 @@ Give each template:
 
 - A **name**
 - An optional **description**
-- A **distinctive icon**
+- A **distinctive icon** (see [available template icons](#available-template-icons))
 
 This helps users easily differentiate between chart types when building dashboards.
 
@@ -111,6 +111,50 @@ customCanvas:
 ```
 
 These map directly to the steps above — *Select available datasets*, *Build a library of templates*, and *Set up a Starter Canvas*. See the [Custom Canvas section of the Dashboards as Code reference](/dashboards/dashboards-as-code#custom-canvas) for the full schema, or [build it with AI](/dashboards/build-with-ai).
+
+### Available template icons
+
+These are the icons you can give a template. They're the same ones you pick from in the builder. In [Dashboards as Code](/dashboards/dashboards-as-code#custom-canvas), set a template's `icon` field to the name shown in the table:
+
+```yaml
+templates:
+  - name: Revenue by month
+    component: BarChartDefaultPro
+    icon: vertical-bar
+```
+
+| Icon | Name |
+| ---- | ---- |
+| <img src="/img/cc-icons/area.svg" alt="area" width="24" height="24" /> | `area` |
+| <img src="/img/cc-icons/bubble-map.svg" alt="bubble-map" width="24" height="24" /> | `bubble-map` |
+| <img src="/img/cc-icons/chart-area-line.svg" alt="chart-area-line" width="24" height="24" /> | `chart-area-line` |
+| <img src="/img/cc-icons/chart-bar-popular.svg" alt="chart-bar-popular" width="24" height="24" /> | `chart-bar-popular` |
+| <img src="/img/cc-icons/chart-bubble.svg" alt="chart-bubble" width="24" height="24" /> | `chart-bubble` |
+| <img src="/img/cc-icons/chart-donut4.svg" alt="chart-donut4" width="24" height="24" /> | `chart-donut4` |
+| <img src="/img/cc-icons/chart-pie2.svg" alt="chart-pie2" width="24" height="24" /> | `chart-pie2` |
+| <img src="/img/cc-icons/chart-radar.svg" alt="chart-radar" width="24" height="24" /> | `chart-radar` |
+| <img src="/img/cc-icons/chart-treemap.svg" alt="chart-treemap" width="24" height="24" /> | `chart-treemap` |
+| <img src="/img/cc-icons/circular.svg" alt="circular" width="24" height="24" /> | `circular` |
+| <img src="/img/cc-icons/comparison-line.svg" alt="comparison-line" width="24" height="24" /> | `comparison-line` |
+| <img src="/img/cc-icons/date.svg" alt="date" width="24" height="24" /> | `date` |
+| <img src="/img/cc-icons/dropdown.svg" alt="dropdown" width="24" height="24" /> | `dropdown` |
+| <img src="/img/cc-icons/funnel.svg" alt="funnel" width="24" height="24" /> | `funnel` |
+| <img src="/img/cc-icons/graph.svg" alt="graph" width="24" height="24" /> | `graph` |
+| <img src="/img/cc-icons/grouped-line.svg" alt="grouped-line" width="24" height="24" /> | `grouped-line` |
+| <img src="/img/cc-icons/histogram.svg" alt="histogram" width="24" height="24" /> | `histogram` |
+| <img src="/img/cc-icons/horizontal-bar.svg" alt="horizontal-bar" width="24" height="24" /> | `horizontal-bar` |
+| <img src="/img/cc-icons/horizontal-stacked-bar.svg" alt="horizontal-stacked-bar" width="24" height="24" /> | `horizontal-stacked-bar` |
+| <img src="/img/cc-icons/kpi-number.svg" alt="kpi-number" width="24" height="24" /> | `kpi-number` |
+| <img src="/img/cc-icons/kpi-text.svg" alt="kpi-text" width="24" height="24" /> | `kpi-text` |
+| <img src="/img/cc-icons/pivot-table.svg" alt="pivot-table" width="24" height="24" /> | `pivot-table` |
+| <img src="/img/cc-icons/scatter.svg" alt="scatter" width="24" height="24" /> | `scatter` |
+| <img src="/img/cc-icons/single-line.svg" alt="single-line" width="24" height="24" /> | `single-line` |
+| <img src="/img/cc-icons/table.svg" alt="table" width="24" height="24" /> | `table` |
+| <img src="/img/cc-icons/text.svg" alt="text" width="24" height="24" /> | `text` |
+| <img src="/img/cc-icons/vertical-bar.svg" alt="vertical-bar" width="24" height="24" /> | `vertical-bar` |
+| <img src="/img/cc-icons/vertical-stacked-bar.svg" alt="vertical-stacked-bar" width="24" height="24" /> | `vertical-stacked-bar` |
+| <img src="/img/cc-icons/waffle.svg" alt="waffle" width="24" height="24" /> | `waffle` |
+| <img src="/img/cc-icons/world.svg" alt="world" width="24" height="24" /> | `world` |
 
 ## Styling Custom Canvas
 
