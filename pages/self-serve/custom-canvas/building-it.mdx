@@ -67,6 +67,23 @@ This helps users easily differentiate between chart types when building dashboar
 
 <ImageGrid images={["/img/custom-canvas/name-your-template.png"]} width="100%" />
 
+### Set a starting size (optional)
+
+By default, every chart a user adds to their Custom Canvas starts at the same size. Give a template a **starting size** so its charts start at a size that suits them, for example a wide line chart or a small KPI tile, and users don't have to resize every one they add.
+
+In the same form, under **Starting size on the canvas**, enter:
+
+- **Starting width:** 2 units per column, up to 16 (8 columns). Use an even number: an odd width is rounded up to the next whole column (for example, 3 becomes 4).
+- **Starting height:** 4 units per row, up to 12 (3 rows).
+
+<ImageGrid images={["/img/custom-canvas/template-starting-size.png"]} width="75%" />
+
+Things to notice:
+
+- Both fields are optional. Leave a field empty and that side uses the canvas default.
+- The starting size only applies when a user adds the chart. Users can still resize it afterwards, and charts already on a canvas keep their size if you change the template later.
+- The units are the same as the `dimensions` of [Starter Canvas](#set-up-a-starter-canvas-optional) widgets in [Dashboards as Code](/dashboards/dashboards-as-code#custom-canvas).
+
 ### Manage and organize templates
 
 All configured templates appear on your **dashboard builder page**, below your main dashboard.
@@ -111,6 +128,22 @@ customCanvas:
 ```
 
 These map directly to the steps above — *Select available datasets*, *Build a library of templates*, and *Set up a Starter Canvas*. See the [Custom Canvas section of the Dashboards as Code reference](/dashboards/dashboards-as-code#custom-canvas) for the full schema, or [build it with AI](/dashboards/build-with-ai).
+
+### Template starting size
+
+To give a template a [starting size](#set-a-starting-size-optional) in code, add a `dimensions` block to it. `width` (1–16) and `height` (1–12) are both optional, and a side you leave out uses the canvas default. Give `width` as an even number (2 per column), since an odd width is rounded up to the next whole column:
+
+```yaml
+templates:
+  - name: Revenue over time
+    component: LineChartDefaultPro
+    icon: single-line
+    dimensions:
+      width: 16   # full width (8 columns)
+      height: 8   # 2 rows
+```
+
+The build fails if either value is outside its range or isn't a whole number.
 
 ### Available template icons
 
