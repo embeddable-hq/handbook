@@ -15,10 +15,20 @@ Keep the form and chart in the same workspace component directory. For example, 
 Add two inputs to the [component definition](/component-libraries/build-components/define-component-function). The boolean registers the template switch. Its `canvasSettingsFor` points to the string input that stores each chart's settings.
 
 ```ts
-{ name: 'settings', type: 'string', label: 'Chart settings', required: true,
-  defaultValue: JSON.stringify(defaultSpokes) },
-{ name: 'customForm', type: 'boolean', label: 'Use component-provided form',
-  defaultValue: false, config: { canvasSettingsFor: 'settings' } },
+{
+  name: 'settings',
+  type: 'string',
+  label: 'Chart settings',
+  required: true,
+  defaultValue: JSON.stringify(defaultSpokes),
+},
+{
+  name: 'customForm',
+  type: 'boolean',
+  label: 'Use component-provided form',
+  defaultValue: false,
+  config: { canvasSettingsFor: 'settings' },
+},
 ```
 
 Define `defaultSpokes` using stable metric IDs from your model. Store an ordered array of choices, such as `[{"metric":"jump_height_left","calculation":"maximum"}]`. Give the chart and form the same defaults and parser. Validate saved choices when reading them, including after a model change.
@@ -34,13 +44,33 @@ events: [{ name: 'onCanvasSettingsChange', label: 'Chart settings changed' }],
 Declare the usual dataset input and bind each dimension and measure to it. For this example, add these inputs to the same definition.
 
 ```ts
-{ name: 'results', type: 'dataset', label: 'Results', required: true },
-{ name: 'metric', type: 'dimension', label: 'Metric ID', required: true,
-  config: { dataset: 'results' } },
-{ name: 'maximum', type: 'measure', label: 'Maximum', required: true,
-  config: { dataset: 'results' } },
-{ name: 'average', type: 'measure', label: 'Average', required: true,
-  config: { dataset: 'results' } },
+{
+  name: 'results',
+  type: 'dataset',
+  label: 'Results',
+  required: true,
+},
+{
+  name: 'metric',
+  type: 'dimension',
+  label: 'Metric ID',
+  required: true,
+  config: { dataset: 'results' },
+},
+{
+  name: 'maximum',
+  type: 'measure',
+  label: 'Maximum',
+  required: true,
+  config: { dataset: 'results' },
+},
+{
+  name: 'average',
+  type: 'measure',
+  label: 'Average',
+  required: true,
+  config: { dataset: 'results' },
+},
 ```
 
 Custom Canvas mounts the component twice while editing. Only the settings panel receives `__canvasSettings: true`. Use that signal in the props mapper to [load data](/component-libraries/build-components/loading-data) for the controls. The preview and saved chart receive the settings through the ordinary string input.
