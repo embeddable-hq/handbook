@@ -1,0 +1,134 @@
+---
+description: "Build a React settings form alongside a Custom Canvas chart, bind it to a dataset, and save ordered selections."
+---
+
+# Component-provided forms
+
+This feature is in limited early access. You can replace the settings panel for a [Custom Canvas template](/self-serve/custom-canvas/building-it) with your own React form. Embeddable provides the modal, preview, Cancel, and Save. Your component defines the controls and how selections affect the chart.
+
+For example, a radar can start with three spokes. A user can add a fourth, choose its metric and calculation, and move it ahead of the others. The same pattern works for table columns or grouped bars.
+
+## Register the form
+
+Keep the form and chart in the same workspace component directory. For example, put the registration in `CompareRadar.emb.ts`, the chart in `Radar.tsx`, and the form in `RadarSettings.tsx`. In `Radar.tsx`, render `RadarSettings` when the `editing` prop is true. Each chart can have its own controls and limits while sharing data helpers.
+
+Add two inputs to the [component definition](/component-libraries/build-components/define-component-function). The boolean registers the template switch. Its `canvasSettingsFor` points to the string input that stores each chart's settings.
+
+```ts
+{ name: 'settings', type: 'string', label: 'Chart settings', required: true,
+  defaultValue: JSON.stringify(defaultSpokes) },
+{ name: 'customForm', type: 'boolean', label: 'Use component-provided form',
+  defaultValue: false, config: { canvasSettingsFor: 'settings' } },
+```
+
+Define `defaultSpokes` using stable metric IDs from your model. Store an ordered array of choices, such as `[{"metric":"jump_height_left","calculation":"maximum"}]`. Give the chart and form the same defaults and parser. Validate saved choices when reading them, including after a model change.
+
+Declare the change event in the component metadata alongside `inputs`. The SDK checks that the handler in `defineComponent` has a matching event declaration.
+
+```ts
+events: [{ name: 'onCanvasSettingsChange', label: 'Chart settings changed' }],
+```
+
+## Connect the data
+
+Declare the usual dataset input and bind each dimension and measure to it. For this example, add these inputs to the same definition.
+
+```ts
+{ name: 'results', type: 'dataset', label: 'Results', required: true },
+{ name: 'metric', type: 'dimension', label: 'Metric ID', required: true,
+  config: { dataset: 'results' } },
+{ name: 'maximum', type: 'measure', label: 'Maximum', required: true,
+  config: { dataset: 'results' } },
+{ name: 'average', type: 'measure', label: 'Average', required: true,
+  config: { dataset: 'results' } },
+```
+
+Custom Canvas mounts the component twice while editing. Only the settings panel receives `__canvasSettings: true`. Use that signal in the props mapper to [load data](/component-libraries/build-components/loading-data) for the controls. The preview and saved chart receive the settings through the ordinary string input.
+
+```tsx
+// In the component definition, with meta containing the inputs above
+import { loadData } from '@embeddable.com/core';
+import { defineComponent, type Inputs } from '@embeddable.com/react';
+import Comparison from './Comparison';
+
+type ChartInputs = Inputs<typeof meta> & { __canvasSettings?: boolean };
+
+export default defineComponent(Comparison, meta, {
+  props: (i: ChartInputs) => ({
+    editing: i.__canvasSettings === true,
+    settings: i.settings,
+    metricKey: i.metric.name,
+    calculations: { maximum: i.maximum.name, average: i.average.name },
+    results: loadData({
+      from: i.results,
+      select: i.__canvasSettings
+        ? [i.metric]
+        : [i.metric, i.maximum, i.average],
+    }),
+  }),
+  events: { onCanvasSettingsChange: (value: string | null) => value },
+});
+```
+
+The example assumes one result per metric for the current selection. For a comparison across people, include the person dimension and group rows by person. For dependent menus, select the system, test, metric, and side dimensions together. Filter the available combinations as the user makes choices. Use filtered queries for large catalogues. Keep access rules in the [data model](/data-modeling/row-level-security/access-policies).
+
+## Add and reorder spokes
+
+In `Comparison`, handle loading and errors before reading `results.data`. Use the selected calculation to look up the bound measure for each spoke. Here, `readSpokes` is your parser and `Radar` is your existing chart.
+
+```jsx
+const spokes = readSpokes(settings);
+const rows = results.data ?? [];
+if (!editing) {
+  const values = spokes.map(({ metric, calculation }) => {
+    const row = rows.find(item => item[metricKey] === metric);
+    return row?.[calculations[calculation]] ?? null;
+  });
+  return <Radar spokes={spokes} values={values} />;
+}
+
+const options = rows.map(row => row[metricKey]);
+const save = next => onCanvasSettingsChange(JSON.stringify(next));
+function update(index, patch) {
+  save(spokes.map((spoke, i) => i === index ? { ...spoke, ...patch } : spoke));
+}
+function moveUp(index) {
+  const next = [...spokes];
+  [next[index - 1], next[index]] = [next[index], next[index - 1]];
+  save(next);
+}
+
+return (
+  <>
+    {spokes.map((spoke, index) => (
+      <fieldset key={index}>
+        <legend>Spoke {index + 1}</legend>
+        <select aria-label="Metric" value={spoke.metric}
+          onChange={e => update(index, { metric: e.target.value })}>
+          {options.map(id => <option key={id}>{id}</option>)}
+        </select>
+        <select aria-label="Calculation" value={spoke.calculation}
+          onChange={e => update(index, { calculation: e.target.value })}>
+          {Object.keys(calculations).map(key => <option key={key}>{key}</option>)}
+        </select>
+        <button type="button" disabled={!index} onClick={() => moveUp(index)}>
+          Move up
+        </button>
+      </fieldset>
+    ))}
+    <button type="button" disabled={!options.length} onClick={() =>
+      save([...spokes, { metric: options[0], calculation: 'maximum' }])}>
+      Add spoke
+    </button>
+  </>
+);
+```
+
+Send the complete settings string after each valid edit. For an incomplete selection, keep the draft in local state, display a validation message, and send `null` to clear the required input until the draft is valid. Only Save commits the changes. Avoid storing query results, credentials, or personal data in settings.
+
+## Enable and check a template
+
+1. Build and push the workspace component. Open **Custom Canvas → Template Library** and edit its template.
+2. Bind the dataset, dimensions, and measures. Supply defaults for other required inputs. Leave the settings string visible and unlinked to a variable. The custom form replaces all standard end-user controls, so configure any required filters up front.
+3. Turn on **Use component-provided form**, save the template, and open the dashboard preview. Add a chart, add and reorder spokes, save, and reopen it. Check that Cancel leaves the saved chart unchanged.
+4. Leave the switch off for templates that use the standard controls. Hide the settings string in those templates if you want to keep its default fixed.
