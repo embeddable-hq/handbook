@@ -6,6 +6,20 @@ description: "Build a React settings form alongside a Custom Canvas chart, bind 
 
 This feature is in limited early access. You can replace the settings panel for a [Custom Canvas template](/self-serve/custom-canvas/building-it) with your own React form. Embeddable provides the modal, preview, Cancel, and Save. Your component defines the controls and how selections affect the chart.
 
+For this world map, users choose a year and colour palette on the left. The preview on the right updates immediately to show sample atmospheric CO₂ concentrations by country in parts per million (ppm).
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcSet="/img/custom-canvas/co2-map.png" />
+  <img
+    src="/img/custom-canvas/co2-map.gif"
+    alt="Custom chart form with a year selector, three colour palettes and switches for country borders and the legend, alongside a world map preview."
+    width="1314"
+    height="790"
+    loading="lazy"
+    style={{ width: '100%', height: 'auto', marginTop: '1.5rem' }}
+  />
+</picture>
+
 For example, a radar chart can start with three spokes. A user can add a fourth, choose its metric and calculation, and move it ahead of the others. The same pattern works for table columns or grouped bars.
 
 ## Register the custom chart configuration
