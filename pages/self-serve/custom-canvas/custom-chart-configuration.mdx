@@ -2,17 +2,17 @@
 description: "Build a React settings form alongside a Custom Canvas chart, bind it to a dataset, and save ordered selections."
 ---
 
-# Component-provided forms
+# Custom chart configuration
 
 This feature is in limited early access. You can replace the settings panel for a [Custom Canvas template](/self-serve/custom-canvas/building-it) with your own React form. Embeddable provides the modal, preview, Cancel, and Save. Your component defines the controls and how selections affect the chart.
 
 For example, a radar can start with three spokes. A user can add a fourth, choose its metric and calculation, and move it ahead of the others. The same pattern works for table columns or grouped bars.
 
-## Register the form
+## Register the custom chart configuration
 
 Keep the form and chart in the same workspace component directory. For example, put the registration in `CompareRadar.emb.ts`, the chart in `Radar.tsx`, and the form in `RadarSettings.tsx`. In `Radar.tsx`, render `RadarSettings` when the `editing` prop is true. Each chart can have its own controls and limits while sharing data helpers.
 
-Add two inputs to the [component definition](/component-libraries/build-components/define-component-function). The boolean registers the template switch. Its `canvasSettingsFor` points to the string input that stores each chart's settings.
+Add two inputs to the [component definition](/component-libraries/build-components/define-component-function). The boolean registers the template toggle. Its `customChartConfigurationFor` points to the string input that stores each chart's settings.
 
 ```ts
 {
@@ -23,11 +23,13 @@ Add two inputs to the [component definition](/component-libraries/build-componen
   defaultValue: JSON.stringify(defaultSpokes),
 },
 {
-  name: 'customForm',
+  name: 'useCustomChartConfiguration',
   type: 'boolean',
-  label: 'Use custom component custom configuration from workspace repo',
+  label: 'Use custom chart configuration from workspace repo',
   defaultValue: false,
-  config: { canvasSettingsFor: 'settings' },
+  config: {
+    customChartConfigurationFor: 'settings',
+  },
 },
 ```
 
@@ -36,7 +38,12 @@ Define `defaultSpokes` using stable metric IDs from your model. Store an ordered
 Declare the change event in the component metadata alongside `inputs`. The SDK checks that the handler in `defineComponent` has a matching event declaration.
 
 ```ts
-events: [{ name: 'onCanvasSettingsChange', label: 'Chart settings changed' }],
+events: [
+  {
+    name: 'onCustomChartConfigurationChange',
+    label: 'Chart configuration changed',
+  },
+],
 ```
 
 ## Connect the data
@@ -73,7 +80,7 @@ Declare the usual dataset input and bind each dimension and measure to it. For t
 },
 ```
 
-Custom Canvas mounts the component twice while editing. Only the settings panel receives `__canvasSettings: true`. Use that signal in the props mapper to [load data](/component-libraries/build-components/loading-data) for the controls. The preview and saved chart receive the settings through the ordinary string input.
+Custom Canvas mounts the component twice while editing. Only the settings panel receives `__customChartConfiguration: true`. Use that signal in the props mapper to [load data](/component-libraries/build-components/loading-data) for the controls. The preview and saved chart receive the settings through the ordinary string input.
 
 ```tsx
 // In the component definition, with meta containing the inputs above
@@ -81,22 +88,24 @@ import { loadData } from '@embeddable.com/core';
 import { defineComponent, type Inputs } from '@embeddable.com/react';
 import Comparison from './Comparison';
 
-type ChartInputs = Inputs<typeof meta> & { __canvasSettings?: boolean };
+type ChartInputs = Inputs<typeof meta> & { __customChartConfiguration?: boolean };
 
 export default defineComponent(Comparison, meta, {
   props: (i: ChartInputs) => ({
-    editing: i.__canvasSettings === true,
+    editing: i.__customChartConfiguration === true,
     settings: i.settings,
     metricKey: i.metric.name,
     calculations: { maximum: i.maximum.name, average: i.average.name },
     results: loadData({
       from: i.results,
-      select: i.__canvasSettings
+      select: i.__customChartConfiguration
         ? [i.metric]
         : [i.metric, i.maximum, i.average],
     }),
   }),
-  events: { onCanvasSettingsChange: (value: string | null) => value },
+  events: {
+    onCustomChartConfigurationChange: (value: string | null) => value,
+  },
 });
 ```
 
@@ -118,7 +127,7 @@ if (!editing) {
 }
 
 const options = rows.map(row => row[metricKey]);
-const save = next => onCanvasSettingsChange(JSON.stringify(next));
+const save = next => onCustomChartConfigurationChange(JSON.stringify(next));
 function update(index, patch) {
   save(spokes.map((spoke, i) => i === index ? { ...spoke, ...patch } : spoke));
 }
@@ -159,8 +168,8 @@ Send the complete settings string after each valid edit. For an incomplete selec
 ## Enable and check a template
 
 1. Build and push the workspace component. Open **Custom Canvas → Template Library** and edit its template.
-2. Bind the dataset, dimensions, and measures. Supply defaults for other required inputs. Leave the settings string visible and unlinked to a variable. Hide any fixed inputs. Other visible inputs stay editable alongside the custom form. Users must fill in required fields before the chart can load.
-3. Turn on **Use custom component custom configuration from workspace repo**. This locks the other component inputs in Builder and preserves their values. Turn the switch off to edit them again. Save the template and open the dashboard preview. Add a chart, add and reorder spokes, save, and reopen it. Check that Cancel leaves the saved chart unchanged.
-4. Leave the switch off for templates that use the standard controls. Hide the settings string in those templates if you want to keep its default fixed.
+2. Bind the dataset, dimensions, and measures. Supply defaults for other required inputs. Leave the settings string visible and unlinked to a variable. Hide any fixed inputs. Other visible inputs stay editable alongside the custom chart configuration. Users must fill in required fields before the chart can load.
+3. Turn on **Use custom chart configuration from workspace repo**. This locks the other component inputs in Builder and preserves their values. Turn the toggle off to edit them again. Save the template and open the dashboard preview. Add a chart, add and reorder spokes, save, and reopen it. Check that Cancel leaves the saved chart unchanged.
+4. Leave the toggle off for templates that use the standard controls. Hide the settings string in those templates if you want to keep its default fixed.
 
-Preview and published dashboards use the choice saved on each template. If access to the switch changes, existing templates keep their saved choice. To switch a published template back to the standard form, turn off **Use custom component custom configuration from workspace repo**, save the template, and republish the dashboard.
+Preview and published dashboards use the choice saved on each template. If the feature flag is turned off, Builder unlocks the inputs and hides the toggle. Existing templates keep their saved choice. To switch a published template back to the standard form, turn off **Use custom chart configuration from workspace repo**, save the template, and republish the dashboard.
