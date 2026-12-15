@@ -25,7 +25,7 @@ Add two inputs to the [component definition](/component-libraries/build-componen
 {
   name: 'customForm',
   type: 'boolean',
-  label: 'Use component-provided form',
+  label: 'Use custom component custom configuration from workspace repo',
   defaultValue: false,
   config: { canvasSettingsFor: 'settings' },
 },
@@ -159,8 +159,8 @@ Send the complete settings string after each valid edit. For an incomplete selec
 ## Enable and check a template
 
 1. Build and push the workspace component. Open **Custom Canvas → Template Library** and edit its template.
-2. Bind the dataset, dimensions, and measures. Supply defaults for other required inputs. Leave the settings string visible and unlinked to a variable. The custom form replaces all standard end-user controls, so configure any required filters up front.
-3. Turn on **Use component-provided form**, save the template, and open the dashboard preview. Add a chart, add and reorder spokes, save, and reopen it. Check that Cancel leaves the saved chart unchanged.
+2. Bind the dataset, dimensions, and measures. Supply defaults for other required inputs. Leave the settings string visible and unlinked to a variable. Hide any fixed inputs. Other visible inputs stay editable alongside the custom form. Users must fill in required fields before the chart can load.
+3. Turn on **Use custom component custom configuration from workspace repo**. This locks the other component inputs in Builder and preserves their values. Turn the switch off to edit them again. Save the template and open the dashboard preview. Add a chart, add and reorder spokes, save, and reopen it. Check that Cancel leaves the saved chart unchanged.
 4. Leave the switch off for templates that use the standard controls. Hide the settings string in those templates if you want to keep its default fixed.
 
-Preview and published dashboards use the choice saved on each template. If access to the switch changes, existing templates keep their saved choice. To switch a published template back to the standard form, turn off **Use component-provided form**, save the template, and republish the dashboard.
+Preview and published dashboards use the choice saved on each template. If access to the switch changes, existing templates keep their saved choice. To switch a published template back to the standard form, turn off **Use custom component custom configuration from workspace repo**, save the template, and republish the dashboard.
