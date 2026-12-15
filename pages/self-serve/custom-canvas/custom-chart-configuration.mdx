@@ -10,7 +10,7 @@ For example, a radar can start with three spokes. A user can add a fourth, choos
 
 ## Register the custom chart configuration
 
-Keep the form and chart in the same workspace component directory. For example, put the registration in `CompareRadar.emb.ts`, the chart in `Radar.tsx`, and the form in `RadarSettings.tsx`. In `Radar.tsx`, render `RadarSettings` when the `editing` prop is true. Each chart can have its own controls and limits while sharing data helpers.
+Keep the form and chart in the same workspace component directory. For example, put the registration in `CompareRadar.emb.ts`, the chart in `Radar.tsx`, and the form in `RadarConfiguration.tsx`. In `Radar.tsx`, render `RadarConfiguration` when the `editing` prop is true. Each chart can have its own controls and limits while sharing data helpers.
 
 Add two inputs to the [component definition](/component-libraries/build-components/define-component-function). The boolean registers the template toggle. Its `customChartConfigurationFor` points to the string input that stores each chart's settings.
 
