@@ -7,5 +7,6 @@
     "versions-api": "Versions API",
     "embeddables-api": "Embeddables API",
     "dashboard-export": "Dashboard Export API",
+    "observability-api": "Observability API",
     "deployment-regions": "Deployment Regions"
 }
