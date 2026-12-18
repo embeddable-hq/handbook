@@ -64,6 +64,14 @@ npm run embeddable:push
 
 If you have multiple workspaces, you will be prompted to select which workspace you want to push to.
 
+### Select a Cube version
+
+To test a specific [Cube version](/cube-versions), pass `--cube-version` when you push to your test workspace.
+
+```bash
+npm run embeddable:push -- --cube-version v1.8.21
+```
+
 ## Pushing using your API Key
 
 You can also push your models and components using your API key, which is especially useful for integrating into your **CI/CD pipeline**. You can also pass an email explicitly, and attach a push message that cen be seen in your Embeddable Workspace.
