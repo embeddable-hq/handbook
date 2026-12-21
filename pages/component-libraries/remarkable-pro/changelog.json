@@ -1,5 +1,24 @@
 [
   {
+    "version": "v0.16.0",
+    "date": "2026-12-02",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.16.0",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.16.0",
+    "notes": [
+      "Added `theme.components.ChartCardSkeleton` and `theme.components.ChartCardLoading` to replace the default ChartCard loaders (first-load skeleton and reload/export spinner). Each is a render function that receives the library's React instance, so themes can build loaders (including hooks) without importing React: `ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' })`.",
+      "Fixed comparison components crashing when the primary date range uses a relative preset not in `dateRangesOptions` (e.g. \"Last 90 days\"): the comparison period getter now receives the provided date range instead of `undefined`, so no comparison is shown when that range has no dates."
+    ]
+  },
+  {
+    "version": "v0.15.3",
+    "date": "2026-12-02",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.3",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.15.3",
+    "notes": [
+      "Fixed npm audit vulnerabilities: upgraded i18next to v26, removed unused eslint-plugin-storybook (which pulled in vulnerable @vitest/mocker), and bumped @embeddable.com/remarkable-ui to 3.10.1."
+    ]
+  },
+  {
     "version": "v0.15.2",
     "date": "2026-11-25",
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.2",
