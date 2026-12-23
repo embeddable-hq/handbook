@@ -47,6 +47,17 @@ const themeProvider = (clientContext: any, parentTheme: Theme) => {
           de: {
             customCanvas: {
               addChart: "Diagramm hinzufügen",
+              configurator: { required: "Pflichtfeld" },
+              labels: {
+                "Component Data": "Diagrammdaten",
+                "Dataset": "Datensatz",
+                "Measure": "Kennzahl",
+                "Dimension": "Dimension",
+                "Max legend items": "Maximale Anzahl an Legendeneinträgen",
+                "Orders": "Bestellungen",
+                "Sales overview": "Umsatzübersicht",
+                "Preview Orders": "Beispielbestellungen",
+              },
               templateSelection: {
                 title: "Vorlage auswählen",
                 populateTitle: "{{templateName}} ausfüllen",
@@ -116,9 +127,23 @@ Labels resolve in this order:
 2. your `en` catalogue
 3. the built-in English
 
+### Configurator labels, datasets, and templates
+
+Use `customCanvas.labels` for section headings, input labels, dataset names, and template names. Use the original display text as the key, including capitalization and punctuation. The same key applies wherever that text appears in these fields. Users can search for templates by their translated names.
+
+If the active language has no translation, Custom Canvas checks your `en` catalogue, then shows the original text. When you rename a dataset or template in the Builder, update its key too.
+
+The required field indicator uses `customCanvas.configurator.required`. Use `customCanvas.validation.valueRequired` for the validation message.
+
+### Dimension and measure names
+
+The dropdowns reuse [Remarkable Pro member translations](/component-libraries/remarkable-pro/i18n) from `theme.i18n`. For example, set `theme.i18n.translations.de.translation.measure.PreviewOrders.total_amount` to `Gesamtbetrag` and `theme.i18n.translations.de.translation.dimension.PreviewOrders.region` to `Vertriebsgebiet`.
+
+The text in parentheses is the model title, which can differ from the dataset name. With the `"Preview Orders"` entry above, the measure appears as **Gesamtbetrag (Beispielbestellungen)**.
+
 ### What isn't translated here
 
-1. **Template names and descriptions** are authored in the [Builder](/self-serve/custom-canvas/building-it) and are shown exactly as written there.
+1. **Template descriptions** are authored in the [Builder](/self-serve/custom-canvas/building-it) and are shown exactly as written there.
 2. **Your components' own labels** - titles, axis labels, column headers and data values - belong to your component library. On Remarkable Pro, translate them under [`theme.i18n`](/component-libraries/remarkable-pro/i18n).
 
 ### Type safety

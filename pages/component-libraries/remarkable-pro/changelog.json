@@ -14,7 +14,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.17.1",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.17.1",
     "notes": [
-      "Fixed the empty `dist/embeddable-types-*.js` file (empty since v0.12.2). The library's custom types and their options are in the types file again. To get them, update remarkable-pro in your workspace and push again."
+      "Fixed the empty `dist/embeddable-types-*.js` file (empty since 0.12.2): custom type files and the built types file are now declared as side effects, so a workspace's custom types and their options are included in the types file again. Workspaces get them after updating remarkable-pro and pushing again."
     ]
   },
   {
@@ -23,7 +23,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.17.0",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.17.0",
     "notes": [
-      "All bar charts now have a **Custom value order** sub-input on the axis and group-by dimensions. List data values to draw them first, in the given order. Values that are not in the list follow."
+      "Added a \"Custom value order\" sub-input to the axis and group-by dimensions of all bar charts. Users can list data values to control draw order: listed values appear first in the specified order, and unlisted values follow."
     ]
   },
   {
@@ -32,8 +32,8 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.16.0",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.16.0",
     "notes": [
-      "Added `theme.components.ChartCardSkeleton` and `theme.components.ChartCardLoading` to replace the default ChartCard loaders (the first-load skeleton and the reload/export spinner). Each is a render function that receives the library's React instance, so you can build loaders (including hooks) without importing React: `ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' })`.",
-      "Fixed comparison components crashing when the primary date range uses a relative preset that is not in `dateRangesOptions` (e.g. \"Last 90 days\"). When that range has no dates, no comparison is shown."
+      "Added `theme.components.ChartCardSkeleton` and `theme.components.ChartCardLoading` to replace the default ChartCard loaders (first-load skeleton and reload/export spinner). Each is a render function that receives the library's React instance, so themes can build loaders (including hooks) without importing React: `ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' })`.",
+      "Fixed comparison components crashing when the primary date range uses a relative preset not in `dateRangesOptions` (e.g. \"Last 90 days\"): the comparison period getter now receives the provided date range instead of `undefined`, so no comparison is shown when that range has no dates."
     ]
   },
   {
@@ -42,7 +42,7 @@
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.3",
     "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.15.3",
     "notes": [
-      "Fixed npm audit vulnerabilities: upgraded i18next to v26, removed the unused `eslint-plugin-storybook`, and bumped `@embeddable.com/remarkable-ui` to 3.10.1."
+      "Fixed npm audit vulnerabilities: upgraded i18next to v26, removed unused eslint-plugin-storybook (which pulled in vulnerable @vitest/mocker), and bumped @embeddable.com/remarkable-ui to 3.10.1."
     ]
   },
   {

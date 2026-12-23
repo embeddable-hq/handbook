@@ -4,12 +4,12 @@ description: "Tell Embeddable which security contexts to refresh for pre-aggrega
 
 # Caching API
 
-Use Embeddable’s Caching API to tell Embeddable which security contexts need refreshing. The refresh frequency comes from the [refresh_key](/data-modeling/caching/level-2-cache/pre-aggregations#refreshing-pre-aggregations) you set in your [pre-aggregations](/data-modeling/caching/level-2-cache/pre-aggregations) within the data model.
+Use Embeddable's Caching API to tell Embeddable which security contexts need refreshing. The refresh frequency comes from the [refresh_key](/data-modeling/caching/level-2-cache/pre-aggregations#refreshing-pre-aggregations) you set in your [pre-aggregations](/data-modeling/caching/level-2-cache/pre-aggregations) within the data model.
 
 The Caching API is available on Premium workspaces only. Each request must include at least one of `scheduledRefreshContexts`, `embeddables` or `roles`.
 
 <Bruno/>
-   
+
 ```javascript
 fetch('https://api.<region>.embeddable.com/api/v1/caching/refresh-contexts', {
   method: 'POST',
@@ -59,10 +59,10 @@ Status 204 (No Content)
 ```
 
 <Callout emoji="💡">
-  The `savedVersions` value for a given dashboard tells Embeddable which models and cube version it should use when refreshing pre-aggregations (e.g. it will use those tagged as “production”)
+  The `savedVersions` value for a given dashboard tells Embeddable which models and cube version it should use when refreshing pre-aggregations (e.g. it will use those tagged as "production")
 </Callout>
 
-   - `region`: your deployment region ([learn more](/deployment/deployment-regions)). 
+   - `region`: your deployment region ([learn more](/deployment/deployment-regions)).
    - `apiKey`: your [API key](/getting-started/development/pushing-code#pushing-using-your-api-key)
     - `embeddables`: (optional) a list of Embeddables to refresh. Each object contains:
       - `embeddableId`: (required) the unique identifier of the Embeddable dashboard (or the dashboard name, for [dashboards as code](/dashboards/dashboards-as-code)).
@@ -76,7 +76,7 @@ Status 204 (No Content)
 If you load a dashboard using a security token containing a security context that has not been configured via the Caching API, no cache will be available for that dashboard.  Cube will therefore build the requested pre-aggregation on-demand, which may take some time.
 
 <Callout emoji="💡">
-`Non-scheduled` security contexts are built once. Cube won’t refresh them or check their refresh keys.
+`Non-scheduled` security contexts are not proactively refreshed in the background. Unlike scheduled contexts, Cube won't keep them up to date automatically. However, if the pre-aggregation is stale when a dashboard loads, Cube may still rebuild it on-demand — meaning fresh data will be returned, but there may be a short delay while the pre-aggregation is rebuilt. To ensure pre-aggregations are always fresh before your users load a dashboard, use the Caching API to schedule them.
 </Callout>
 
 Each time you call this it will **override** the previous settings. For example, if you want to stop a security context from refreshing, just call the API again with all security contexts except the one you want to stop. If you omit `scheduledRefreshContexts`, the existing security contexts are kept and only `embeddables` and `roles` are updated.

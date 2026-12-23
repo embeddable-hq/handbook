@@ -224,6 +224,9 @@ customCanvas:
       component: BarChartDefaultPro
       description: Standard bar chart
       icon: stairs
+      dimensions:               # optional starting size: width 2-16 (use even numbers), height 2–12
+        width: 8
+        height: 4
       inputs:
         - input: measures
           inputType: measure
@@ -248,7 +251,7 @@ Each template needs a `key` and a `name`:
 
 - `key` (required): the stable ID of the template. `starterCanvas` widgets refer to it with `template:`. If you change a `key`, end-user widgets made from that template are deleted.
 - `name` (required): the label that users see in the Custom Canvas.
-- `dimensions` (optional): the starting size of widgets made from the template, in the same grid units as `starterCanvas` widget `dimensions`. `width` can be 1–16 and `height` 1–12. Leave out either side to use the canvas default.
+- `dimensions` (optional): the starting size of widgets made from the template, in the same grid units as `starterCanvas` widget `dimensions`. `width` can be 2–16 (use even numbers, 2 per column) and `height` 2–12. Leave out either side to use the canvas default. See [template starting size](/self-serve/custom-canvas/building-it#set-a-starting-size-optional).
 
 Template inputs use the same shape as widget inputs, plus an optional `visible` field. Set `visible: false` to hide an input from end users and lock it to the value you set. `dataset` inputs are hidden by default.
 
