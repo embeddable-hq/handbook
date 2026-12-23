@@ -37,7 +37,7 @@ Test your setup using `npm run embeddable:dev` to make sure your models and comp
 
 ### Change Theme
 
-Adjust `embeddable.theme.ts` to reflect the colors/fonts/etc that you want. This **replaces** `constants.ts` which, you may notice, no longer exists. [See **Using Themes** for full details](theming).
+Adjust `embeddable.theme.ts` to reflect the colors/fonts/etc that you want. This **replaces** `constants.ts` which, you may notice, no longer exists. The boilerplate's `embeddable.theme.ts` imports its `Theme` type from Remarkable Pro, so replace it with a Vanilla Components theme provider. [See **Using Themes** for full details](theming).
 </Steps>
 
 Build and push, and you’re now using the packaged version of Vanilla Components, which means you’re also using themes!

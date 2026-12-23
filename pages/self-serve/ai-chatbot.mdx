@@ -85,6 +85,7 @@ curl -X POST https://api.<region>.embeddable.com/api/v1/llm-config \
 | `maxTokens`          | integer | No       | Maximum tokens generated per response. Provider default when omitted.                                                                                                            |
 | `systemPrompt`       | string  | No       | Prepended to every conversation to steer the assistant's tone and behavior.                                                                                                      |
 | `userCreditsEnabled` | boolean | No       | Turns on per-user spending limits. Default `false`. See [User credits](#user-credits).                                                                                           |
+| `chatHistoryEnabled` | boolean | No       | Saves each user's chats so they can reopen them later. Default `false`. See [Chat history](#chat-history).                                                                       |
 
 To check the current config, call `GET /api/v1/llm-config` (the API key is masked in the response). It returns `404` if none is set.
 
@@ -120,7 +121,7 @@ Add this script to your page — no build step required:
 ```html
 <script
   type="module"
-  src="https://unpkg.com/@embeddable.com/ai-chat@0.3.4/dist/ai-chat/ai-chat.esm.js"
+  src="https://unpkg.com/@embeddable.com/ai-chat@0.4.1/dist/ai-chat/ai-chat.esm.js"
 ></script>
 ```
 
@@ -189,6 +190,17 @@ In this setup, we recommend making the canvas **read-only** so the AI doesn't mo
 ```
 
 With a read-only token, the AI can still answer questions and preview charts in the conversation — it just can't add to or otherwise modify the Custom Canvas. Because the flag lives on the token, you can grant different users different levels of access with the same embedded widget.
+
+## Chat history
+
+Set `chatHistoryEnabled: true` when you [save your LLM configuration](#save-your-llm-configuration) to keep each user's chats.
+
+- Embeddable saves every chat, including its charts.
+- The chat shows a **Past chats** menu. Users can search, open, rename and delete their past chats.
+- A chat belongs to one dashboard (`embeddableId`), one `user` and one `securityContext` from the [security token](/deployment/tokens-api). If any of these change, the user sees a different list of chats.
+- Deleting a chat removes it permanently.
+
+When `chatHistoryEnabled` is off (the default), Embeddable does not save chats, and the **Past chats** menu does not show.
 
 ## User credits
 
@@ -337,6 +349,20 @@ Provide any subset of the keys below; omitted keys fall back to the defaults.
 | `addToDashboard`                 | `"Add to dashboard"`                                                                                     | Label for the button that adds a generated chart to the dashboard                                    |
 | `addingToDashboard`              | `"Adding to dashboard…"`                                                                                 | Label shown on the button while the add-to-dashboard action is in progress                           |
 | `newConversation`                | `"New conversation"`                                                                                     | Label for the button/action that starts a new conversation                                           |
+| `newChat` | `"New chat"` | Title of a chat before it has a name |
+| `pastChats` | `"Past chats"` | Label of the past chats menu (see [Chat history](#chat-history)) |
+| `searchChats` | `"Search chats"` | Placeholder text inside the past chats search field |
+| `noPastChats` | `"No past chats yet"` | Shown in the past chats menu when the user has no saved chats |
+| `noPastChatsHint` | `"Your chats will show here."` | Hint shown under `noPastChats` |
+| `noChatsFound` | `"No chats found"` | Shown when no past chat matches the search |
+| `today` | `"Today"` | Date label for chats from today |
+| `loadingChat` | `"Loading chat"` | Shown while a past chat opens |
+| `chatNotFound` | `"This chat could not be opened."` | Shown when a past chat cannot be opened |
+| `renameChat` | `"Rename chat"` | Label for the action that renames a past chat |
+| `deleteChat` | `"Delete chat"` | Label for the action that deletes a past chat |
+| `cancel` | `"Cancel"` | Label for the button that cancels a rename or delete in the past chats menu |
+| `save` | `"Save"` | Label for the button that saves a new chat name |
+| `delete` | `"Delete"` | Label for the button that confirms a chat delete |
 | `ratePositive`                   | `"Rate this positive"`                                                                                   | Accessible label for the thumbs-up rating button                                                     |
 | `rateNegative`                   | `"Rate this negative"`                                                                                   | Accessible label for the thumbs-down rating button                                                   |
 | `thinking`                       | `"Thinking"`                                                                                             | Status text shown while the assistant is working                                                     |

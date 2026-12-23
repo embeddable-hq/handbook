@@ -73,7 +73,7 @@ export default themeProvider;
 
 ```
 
-Let’s break down what’s happening here. First, we’re bringing in the `Theme` type from Vanilla Components to help with type consistency, and the `defineTheme` function from `@embeddable.com/core`, which we use to help us merge our changes into the default Vanilla Components theme. Our `themeProvider` function has `clientContext` (which we’re not using in this example, but see below!) and `parentTheme` parameters. Without that `parentTheme`, we wouldn’t get all of the values from Vanilla Components. You could still go without it, but you’d have to define every single property specified in [`Theme`](https://github.com/embeddable-hq/vanilla-components-v1/blob/main/src/themes/theme.ts) which, as of this writing, is about 130 lines of code. Should you want that level of granular control, just skip using `defineTheme` at all, and return your theme object directly.
+Let’s break down what’s happening here. First, we’re bringing in the `Theme` type from Vanilla Components to help with type consistency, and the `defineTheme` function from `@embeddable.com/core`, which we use to help us merge our changes into the default Vanilla Components theme. Our `themeProvider` function has `clientContext` (which we’re not using in this example, but see below!) and `parentTheme` parameters. Without that `parentTheme`, we wouldn’t get all of the values from Vanilla Components. You could still go without it, but you’d have to define every single property specified in [`Theme`](https://github.com/embeddable-hq/vanilla-components-v1/blob/main/src/themes/theme.ts) which, as of this writing, is about 300 lines of code. Should you want that level of granular control, just skip using `defineTheme` at all, and return your theme object directly.
 
 <Callout emoji="💡">
 You can find the full list of available `Theme` properties (and their default values) [here](https://github.com/embeddable-hq/vanilla-components-v1/blob/main/src/themes/defaulttheme.ts).
@@ -267,7 +267,7 @@ If you’re writing your own components, or if you’ve modified our existing co
 Many charts and graphs need to be provided with direct values rather than CSS. Fortunately, that’s no problem. With this change comes a new hook you can use in your components, the aptly-named `useTheme`. Here’s an abbreviated version of how to use it in a ChartJS Pie Chart
 
 ```tsx
-// src/components/vanilla/charts/PieChart/index.ts
+// src/components/vanilla/charts/PieChart/index.tsx
 import { useTheme } from '@embeddable.com/react';
 import { Theme } from '../../../../themes/theme';
 

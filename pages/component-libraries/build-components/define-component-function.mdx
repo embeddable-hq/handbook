@@ -205,7 +205,7 @@ export const meta: EmbeddedComponentMeta = {
 
 
 - **`name`**: A unique identifier for this sub input (within the component).
-- **`type`**: Determines the UI control (e.g., `string`, `dimension`, or custom). Native types are described [below](#native-input-types).
+- **`type`**: Determines the UI control. Use a [custom type](/component-libraries/build-components/custom-types) or one of the native types `string`, `number`, `boolean`, `time`, `timeRange`, `granularity` or `filters`. Sub inputs can't use `dataset`, `dimension`, `measure` or `dimensionOrMeasure`.
 - **`label`**: User-facing label in the builder.
 - **`description`**: Shown as a help tooltip next to the input label in the builder.
 - **`defaultValue`**: The initial value for the sub input.

@@ -75,6 +75,29 @@ Remarkable Pro supports custom Google Fonts and self-hosted fonts, configurable 
   <LinkCard title="Configure custom fonts" href="/component-libraries/remarkable-pro/styling/fonts" icon="🔤"/> 
 </CardGrid>
 
+## Custom loaders
+
+Theme namespace: `theme.components` (from v0.16.0)
+
+You can replace the default chart card loaders with your own:
+- `ChartCardSkeleton` - shown while a chart loads its data for the first time.
+- `ChartCardLoading` - the spinner shown while a chart reloads or exports.
+
+Each is a render function. It receives the library's React instance, so you can build loaders (including hooks) without importing React.
+
+```ts
+// embeddable.theme.ts
+
+const myTheme: DeepPartial<Theme> = {
+  components: {
+    ChartCardSkeleton: ({ createElement: h }) => h('div', { className: 'my-skeleton' }),
+    ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' }),
+  },
+};
+```
+
+If you do not set them, Remarkable Pro uses its default loaders.
+
 ## Theming vs Builder Customizations 
 
 Remarkable Pro components come with a large set of **functional** options that are configured in the **Builder**, not in your theme. Understanding this split makes theming much clearer:

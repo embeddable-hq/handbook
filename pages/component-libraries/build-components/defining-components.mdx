@@ -260,7 +260,7 @@ export const preview = definePreview(Component, {
 });
 ```
 
-Best practice is to put this code below the component meta definition, but above the `export default defineComponent(...)` line.
+The export must be named `preview` - the SDK looks for that name to find previews. Best practice is to put this code below the component meta definition, but above the `export default defineComponent(...)` line.
 
 ## Extending Components
 

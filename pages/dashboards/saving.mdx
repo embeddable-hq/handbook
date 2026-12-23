@@ -10,7 +10,7 @@ When you're building a dashboard, it's important to save your work regularly. Th
  - **Saving a version** lets you commit a known good state, add context, and reuse or promote that exact state later.
 
 <Callout emoji="💡">
-  This page covers the no-code builder. [Coded dashboards](/dashboards/dashboards-as-code) version differently — every [push](/getting-started/development/pushing-code) creates a new saved version automatically, with no manual **Save Version** button. See [Working in the workspace](/dashboards/dashboards-as-code#working-in-the-workspace).
+  This page covers the no-code builder. [Coded dashboards](/dashboards/dashboards-as-code) version differently — every [push](/getting-started/development/pushing-code) creates a new saved version automatically, with no manual **Save version** button. See [Working in the workspace](/dashboards/dashboards-as-code#working-in-the-workspace).
 </Callout>
 
 ## Auto-Save
@@ -21,7 +21,7 @@ If you decide you want to revert any changes you've made that were auto-saved, y
 
 ## Saving a version
 
-You can click the **Save Version** button at the top of the dashboard builder to create a specific version. These versions persist, so you can switch back and forth between them and also, crucially, [publish them](/dashboards/publishing).
+You can click the **Save version** button at the top of the dashboard builder to create a specific version. These versions persist, so you can switch back and forth between them and also, crucially, [publish them](/dashboards/publishing). The button is disabled when there are no changes since the last saved version.
 
 <ImageGrid images={["/img/save-version-button.png"]} width="50%" />
 
@@ -29,12 +29,15 @@ Saved versions record which **Models**, **Components**, and **Cube** versions we
 
 <ImageGrid images={["/img/dashboard-versions-save.png"]} width="50%" />
 
-- **Description**: A text field where you can enter a brief summary of what changes were made in this version. This appears wherever that saved version is listed. Examples: “Add cohort filter”, “Swap source to v2 model”.
+- **Description**: A text field (up to 250 characters) where you can enter a brief summary of what changes were made in this version. This appears wherever that saved version is listed. Examples: “Add cohort filter”, “Swap source to v2 model”.
 - **Models version**: information on the currently-selected Models version, including the date and message from the last models publish.
 - **Components version**: information on the currently-selected Components version, including the date and message from the last components publish.
 - **Cube version**: information on the currently-selected Cube version.
+- **Drill-down Dependencies**: if the dashboard has [drill-down](/dashboards/drill-down) interactions, the number of dependent Embeddables they open.
 
-You can change your models/components/cube version by quitting out of the dialog, selecting the version you want to use from the [Version Picker](/dashboards/saving#version-picker) at the top of the dashboard builder, and then clicking **Save Version** again.
+Each version section compares the previous version with the new one. The **Models version** and **Cube version** sections only appear in workspaces that support Cube version selection.
+
+You can change your models/components/cube version by quitting out of the dialog, selecting the version you want to use from the [Version Picker](/dashboards/saving#version-picker) at the top of the dashboard builder, and then clicking **Save version** again.
 
 <ImageGrid images={["/img/versions-menu.png"]} width="30%" />
 
@@ -91,7 +94,7 @@ The Components version picker shows the currently selected [Components version](
 
 ### Cube version
 
-The Cube version picker shows the currently selected [Cube version](https://cube.dev/blog/category/changelog), along with the date and message from the last Cube.js publish. You can switch to a different version by selecting it from the dropdown.
+The Cube version picker lists the available [Cube versions](https://cube.dev/blog/category/changelog) and shows which one is currently selected. Versions can be tagged **Recommended**, **Deprecated** or **Experimental**. You can switch to a different version by selecting it from the dropdown.
 
 <ImageGrid images={["/img/versions-cube.png","/img/versions-cube-selected.png"]} />
 

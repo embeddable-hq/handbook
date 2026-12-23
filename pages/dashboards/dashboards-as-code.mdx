@@ -93,6 +93,7 @@ Each time you push your bundle (`embeddable push`), Embeddable automatically cre
 embeddables:
   - name: string         # unique identifier, used in APIs and drilldowns, no spaces allowed
     title: string        # human-readable name shown in the workspace
+    description: string  # optional, for documentation
     variables: [...]     # list of variables
     datasets: [...]      # list of datasets
     widgets: [...]       # widgets on the primary canvas
@@ -125,6 +126,16 @@ datasets:
         operator: equals
         value: selected-age-groups
         valueType: VARIABLE     # VALUE | VARIABLE
+```
+
+To apply a [`filters` variable](/dashboards/interactivity#filters-as-variables) to a dataset, list it under `variableFilters`. Each entry must be the name of a variable with `type: filters`:
+
+```yaml
+datasets:
+  - name: filtered-data
+    model: daily_listens
+    variableFilters:
+      - user-filters
 ```
 
 ### Widgets
@@ -188,14 +199,14 @@ widgets:
 
 ```yaml
 events:
-  - event: onClick
+  - event: onBarClicked
     action: DRILLDOWN
     config:
       embeddable: my-drilldown     # references the name of another coded embeddable
       variableOverrides:
         - variable: country
           sourceType: EVENT_PROPERTY
-          sourceValue: chosenItem
+          sourceValue: axisDimensionValue
 ```
 
 ### Custom Canvas
@@ -237,6 +248,9 @@ Each template needs a `key` and a `name`:
 
 - `key` (required): the stable ID of the template. `starterCanvas` widgets refer to it with `template:`. If you change a `key`, end-user widgets made from that template are deleted.
 - `name` (required): the label that users see in the Custom Canvas.
+- `dimensions` (optional): the starting size of widgets made from the template, in the same grid units as `starterCanvas` widget `dimensions`. `width` can be 1–16 and `height` 1–12. Leave out either side to use the canvas default.
+
+Template inputs use the same shape as widget inputs, plus an optional `visible` field. Set `visible: false` to hide an input from end users and lock it to the value you set. `dataset` inputs are hidden by default.
 
 ## Build validation
 
@@ -244,6 +258,7 @@ The build will fail if your `<dashboard-name>.embeddable.yml` files contain any 
 
 - Unrecognized keys or invalid YAML structure
 - References to variables, datasets, or template `key`s that don't exist
+- `variableFilters` entries that don't reference a `filters`-type variable
 - Duplicate dashboard names or duplicate template `key`s
 - Widgets that overlap on the canvas
 - Invalid `sourceType`, `action`, or `valueType` values
@@ -257,7 +272,7 @@ Once you [push](/getting-started/development/pushing-code), coded dashboards app
 
 - **View only in the workspace** — you can open a pushed coded dashboard in preview mode, but its configuration can't be edited in the workspace builder; the code stays the source of truth. (You *can* edit it visually **before** pushing — see [Editing locally](#editing-locally).)
 - **Saved versions** — every bundle push automatically creates a new saved version. You can switch between saved versions or publish any of them to development, staging, or production.
-- **No manual save** — the **Save Version** button is not available for coded dashboards.
+- **No manual save** — the **Save version** button is not available for coded dashboards.
 - **Delete only in code** — a coded dashboard can't be deleted from the no-code builder. To remove one, delete its entry from the `<dashboard-name>.embeddable.yml` file (or delete the file) in your repo and push again. The repo is the source of truth.
 
 <ImageGrid width='70%' images={["/img/dashboards-as-code/read-only.png"]}/>
@@ -306,7 +321,7 @@ Visual editing only syncs back to your file while running **locally**. Once a da
 
 ### Converting a no-code dashboard to code
 
-You can turn an existing no-code dashboard into a coded one. Download it from the workspace as YAML using the button at the top of the screen, then paste the result into a `<dashboard-name>.embeddable.yml` file and iterate from there.
+You can turn an existing no-code dashboard into a coded one. Download it as YAML with the **Download .YML** button at the top of the builder (or next to the dashboard in your workspace list), then paste the result into a `<dashboard-name>.embeddable.yml` file and iterate from there.
 
 <ImageGrid width='70%' images={["/img/dashboards-as-code/download-dashboard.png"]}/>
 

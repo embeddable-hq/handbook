@@ -1,5 +1,51 @@
 [
   {
+    "version": "v0.18.0",
+    "date": "2026-12-23",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.18.0",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.18.0",
+    "notes": [
+      "Added the `SankeyChartPro` component (**Sankey Chart**). It shows flows between a **Source** dimension and a **Target** dimension, sized by a **Flow** measure. Clicking a flow fires the **A flow is clicked** event with the clicked source and target values."
+    ]
+  },
+  {
+    "version": "v0.17.1",
+    "date": "2026-12-22",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.17.1",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.17.1",
+    "notes": [
+      "Fixed the empty `dist/embeddable-types-*.js` file (empty since v0.12.2). The library's custom types and their options are in the types file again. To get them, update remarkable-pro in your workspace and push again."
+    ]
+  },
+  {
+    "version": "v0.17.0",
+    "date": "2026-12-22",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.17.0",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.17.0",
+    "notes": [
+      "All bar charts now have a **Custom value order** sub-input on the axis and group-by dimensions. List data values to draw them first, in the given order. Values that are not in the list follow."
+    ]
+  },
+  {
+    "version": "v0.16.0",
+    "date": "2026-12-02",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.16.0",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.16.0",
+    "notes": [
+      "Added `theme.components.ChartCardSkeleton` and `theme.components.ChartCardLoading` to replace the default ChartCard loaders (the first-load skeleton and the reload/export spinner). Each is a render function that receives the library's React instance, so you can build loaders (including hooks) without importing React: `ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' })`.",
+      "Fixed comparison components crashing when the primary date range uses a relative preset that is not in `dateRangesOptions` (e.g. \"Last 90 days\"). When that range has no dates, no comparison is shown."
+    ]
+  },
+  {
+    "version": "v0.15.3",
+    "date": "2026-12-02",
+    "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.3",
+    "npm": "https://www.npmjs.com/package/@embeddable.com/remarkable-pro/v/0.15.3",
+    "notes": [
+      "Fixed npm audit vulnerabilities: upgraded i18next to v26, removed the unused `eslint-plugin-storybook`, and bumped `@embeddable.com/remarkable-ui` to 3.10.1."
+    ]
+  },
+  {
     "version": "v0.15.2",
     "date": "2026-11-25",
     "git": "https://github.com/embeddable-hq/remarkable-pro/releases/tag/v0.15.2",

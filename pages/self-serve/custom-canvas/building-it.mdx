@@ -22,6 +22,7 @@ In the **Datasets section**, select which datasets your users should be able to 
 
 - Datasets available to your users are highlighted in bright purple.
 - This makes it easy to distinguish between data powering your **main dashboards** and the data you want to expose for **user exploration**.
+- If a dataset's model joins to other models, the dataset shows a **+N joined models** label. Hover it to see which models your users can also reach through those joins. To limit this, expose a [View](/data-modeling/writing-data-models/views) instead.
 
 <ImageGrid images={["/img/custom-canvas/custom-canvas-datasets.png"]} width="100%" />
 
@@ -62,6 +63,7 @@ Give each template:
 - A **name**
 - An optional **description**
 - A **distinctive icon**
+- An optional **starting size** — the width and height the chart gets when a user adds it to their canvas. Width uses 2 units per column (up to 16). Height uses 4 units per row (up to 12). Leave a field empty to use the default.
 
 This helps users easily differentiate between chart types when building dashboards.
 
@@ -71,7 +73,8 @@ This helps users easily differentiate between chart types when building dashboar
 
 All configured templates appear on your **dashboard builder page**, below your main dashboard.
  - Add as many templates as you like.
- - Manage templates easily using the on-hover controls.
+ - Manage templates easily using the on-hover controls (for example, to duplicate a template).
+ - Use the **Search** field to find a template by name.
 
 <ImageGrid images={["/img/custom-canvas/manage-and-organise.png"]} width="100%" />
 

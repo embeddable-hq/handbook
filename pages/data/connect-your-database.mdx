@@ -128,6 +128,30 @@ fetch(`${BASE_URL}/api/v1/connections/${connectionName}/test`, {
 });
 ```
 
+To test credentials **before** you save them, call `POST /api/v1/connections/test` with the same `type` and `credentials` you would use to create the connection:
+
+```javascript
+fetch(`${BASE_URL}/api/v1/connections/test`, {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    Authorization: `Bearer ${apiKey}`,
+  },
+  body: JSON.stringify({
+    type: "postgres",
+    credentials: { /* same fields as when you create the connection */ },
+  }),
+});
+```
+
+## Exploring Your Database Schema
+
+Use these endpoints to see what a saved connection can access, for example to help you write [data models](/data-modeling/writing-data-models/defining-models):
+
+- **List schemas:** `POST /api/v1/connections/<connectionName>/schemas`
+- **List tables:** `POST /api/v1/connections/<connectionName>/tables` with a list of schema names as the body, e.g. `["public"]`
+- **List columns:** `POST /api/v1/connections/<connectionName>/columns` with a list of tables as the body, e.g. `[{ "schemaName": "public", "tableName": "orders" }]`
+
 ## Using Your Connection
 
 Reference your database connection by name in your [data models](/data-modeling/writing-data-models/defining-models):
