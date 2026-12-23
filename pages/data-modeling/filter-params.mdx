@@ -109,4 +109,4 @@ If you only have one `FILTER_PARAMS`, you don't need `FILTER_GROUP`.
 
 - **No filter = no-op** — resolves to `1 = 1`. If your SQL requires a value, enforce a default filter in your component.
 - **Not for access control** — use [row-level-security](/data-modeling/row-level-security/introduction) instead.
-- **No pre-aggregations** — cubes using `FILTER_PARAMS` in their `sql` definition cannot use pre-aggregations.
+- **Pre-aggregations are built without user filters** — when Cube builds a pre-aggregation, `FILTER_PARAMS` resolves to `1 = 1`, so the pre-aggregation contains all rows. The exception is the time dimension of a [partitioned pre-aggregation](/data-modeling/caching/level-2-cache/advanced-pre-aggregations): each partition build gets its own date range.

@@ -18,10 +18,11 @@ It triggers whenever you ask for dashboard work — phrases like *"create a dash
 
 When it runs, the agent:
 
-1. **Discovers the components** available in your repo and component libraries (e.g. [Remarkable Pro](/component-libraries/remarkable-pro)), reading each one's metadata so it picks the right chart and inputs.
+1. **Discovers the components** available in your repo and component libraries (e.g. [Remarkable Pro](/component-libraries/remarkable-pro/introduction)), reading each one's metadata so it picks the right chart and inputs.
 2. **Reads your [data models](/data-modeling/introduction)** to confirm the cubes, dimensions, and measures you reference actually exist.
 3. **Writes or edits the YAML** under `src/embeddable.com/embeddables/`, using valid components, inputs, positions, [variables](/dashboards/interactivity), and [Custom Canvas](/self-serve/custom-canvas/introduction) templates.
 4. **Checks build validation** (when `embeddable:dev` is running) and fixes issues such as overlapping widgets.
+5. **Offers a visual check** — after each change, it offers to open the dashboard in your browser (via Playwright) to check how it renders and fix render or data errors. It only does this if you say yes.
 
 Everything it produces is the same [Dashboards as Code](/dashboards/dashboards-as-code) YAML you'd write yourself — so it's fully reviewable in a normal code diff.
 
@@ -52,7 +53,7 @@ Review the YAML diff like any other code change, and watch it render live in `em
 </Steps>
 
 <Callout emoji="⚠️">
-The skill **won't** run `embeddable:push` or start `embeddable:dev` for you — those stay your call. It also treats a dashboard's `name` (and Custom Canvas template `key`s) as stable identifiers, since renaming them can break live embeds and drilldowns.
+The skill **won't** run `embeddable:push` or start `embeddable:dev` for you — those stay your call. It also treats a dashboard's `name` (and Custom Canvas template `key`s) as stable identifiers, since renaming them can break live embeds and drilldowns. It never creates or edits data models: if a dashboard needs a cube, dimension, or measure that doesn't exist, it stops and tells you what to add.
 </Callout>
 
 ## Other agents

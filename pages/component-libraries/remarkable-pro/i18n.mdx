@@ -143,7 +143,7 @@ Here’s how you would extend the comparison options:
     value: 'New period',
     label: 'defaults.comparisonPeriodOptions.newPeriod|My new period',
     dateFormat: 'DD MMM YYYY',
-    getRange: getPreviousPeriodRange,
+    getRange: (dateRange) => myCustomPeriodFunction(dateRange),
 },
   
   
@@ -161,12 +161,11 @@ translations: {
     en: {
         translation: {
             defaults: {
-                    comparisonPeriodOptions: {
+                comparisonPeriodOptions: {
                     newPeriod: 'My new period',
-                    },
                 },
             },
-        },    
+        },
     },
 }
 ```
@@ -200,7 +199,7 @@ i18n: {
         de: {
             translation: {
                 "dimension": {
-                    "customers.country" : "Land" // this is the dimension name itself
+                    "customers.country" : "Land", // this is the dimension name itself
                     "customers.country.United States": "Vereinigte Staaten",
                     'customers.country.Germany': 'Deutschland',
                 },
@@ -214,6 +213,7 @@ i18n: {
 
 - At render time, the value is looked up and replaced.
 - If not found, the raw database value is shown.
+- To translate a measure title, add it under `translation.measure`, keyed by the measure name (e.g. `"customers.count": "Anzahl Kunden"`).
 - When interacting with data, everything still works - only the original value is passed to Embeddable or the database to apply filters or other interactions. 
 
 

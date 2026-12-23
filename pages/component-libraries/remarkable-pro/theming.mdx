@@ -40,7 +40,7 @@ const themeProvider = (clientContext: any, parentTheme: Theme): Theme => {
         },
         styles: {
             '--em-sem-text': '#000',
-            '--em-sem-background': 'f1f1f1',
+            '--em-sem-background': '#f1f1f1',
         },
     });
 
@@ -52,7 +52,7 @@ export default themeProvider;
 **Things to notice**
 - While **Remarkable’s theme has its own shape**, the *mechanics* of theming (e.g. `themeProvider` and the `defineTheme` helper) come from Embeddable’s overall [theming system](/component-libraries/theming).
 - Remarkable ships with a **full set of defaults**. That’s why the theme uses `defineTheme(parentTheme, newTheme)` - it merges your overrides with the built-in parent theme, giving you a clean way to extend only what you need.
-- You can pass **dynamic values** via  to your theme at run-time via **Client Context** (e.g. client-specific colors, or the name of a theme to apply), as well as create presets for testing in the builder. [Learn more here](/getting-started/get-set-up/theme-components).
+- You can pass **dynamic values** to your theme at run-time via **Client Context** (e.g. client-specific colors, or the name of a theme to apply), as well as create presets for testing in the builder. [Learn more here](/getting-started/get-set-up/theme-components).
 - The `themeProvider` has one job: take the incoming client context and decide which values to apply to the theme.
 
 
@@ -74,6 +74,29 @@ Remarkable Pro supports custom Google Fonts and self-hosted fonts, configurable 
 <CardGrid>
   <LinkCard title="Configure custom fonts" href="/component-libraries/remarkable-pro/styling/fonts" icon="🔤"/> 
 </CardGrid>
+
+## Custom loaders
+
+Theme namespace: `theme.components` (from v0.16.0)
+
+You can replace the default chart card loaders with your own:
+- `ChartCardSkeleton` - shown while a chart loads its data for the first time.
+- `ChartCardLoading` - the spinner shown while a chart reloads or exports.
+
+Each is a render function. It receives the library's React instance, so you can build loaders (including hooks) without importing React.
+
+```ts
+// embeddable.theme.ts
+
+const myTheme: DeepPartial<Theme> = {
+  components: {
+    ChartCardSkeleton: ({ createElement: h }) => h('div', { className: 'my-skeleton' }),
+    ChartCardLoading: ({ createElement: h }) => h('div', { className: 'my-spinner' }),
+  },
+};
+```
+
+If you do not set them, Remarkable Pro uses its default loaders.
 
 ## Theming vs Builder Customizations 
 

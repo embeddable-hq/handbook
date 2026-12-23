@@ -17,8 +17,10 @@ It’s common to use both - explicitly mapping important or frequently used valu
 ```tsx
 // embeddable.theme.ts
 
-backgroundColors?: string[]; // used for fills: bars, areas, pie/donut segments, etc.
-borderColors?: string[]; // used for strokes: bar/area outlines, line strokes, segment borders
+type ThemeCharts = {
+  backgroundColors?: string[]; // used for fills: bars, areas, pie/donut segments, etc.
+  borderColors?: string[]; // used for strokes: bar/area outlines, line strokes, segment borders
+};
 
 const myTheme = {
   charts: {
@@ -79,6 +81,7 @@ const myTheme = {
 - `dimensionValue` keys use the shape: `{model name}.{dimension name}.{value}`
 - `measure` keys are just the measure name.
 - You can provide a simple array of background colors and a background color map. 
+- Use `borderColorMap` (same shape) to map border colors. If a value has only one of the two maps, that color is used for both fill and border.
 
 ### How it works
 - For **multi-category charts** (pie/donut, grouped or stacked bars, multi-line), colors are assigned to dimension values.

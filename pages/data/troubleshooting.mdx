@@ -18,6 +18,7 @@ Having trouble connecting Embeddable to your database? Below are common issues a
 2. **Firewall or Network Restrictions** 
     - Ensure your database server allows incoming connections from Embeddable’s IP addresses ([details here](/deployment/deployment-regions#ips-to-whitelist)).  
     - If you’re hosting on-prem or behind a VPN, confirm that Embeddable can reach the server.
+    - Embeddable rejects a `host` (or `url`) that points to a private or internal network address. To reach a private database, use an [SSH tunnel](/data/connect-your-database#ssh-connections-bastion-host) or [Amazon PrivateLink](/data/connect-your-database#amazon-privatelink).
 
 3. **SSL or TLS Requirements**  
    - Some databases require SSL. Confirm that you’ve enabled `ssl: true` (or relevant SSL parameters) [in your credentials](./credentials) if needed.  
