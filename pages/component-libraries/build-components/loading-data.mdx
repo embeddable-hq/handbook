@@ -1,3 +1,7 @@
+---
+description: "Load data for your components with the loadData function in .emb.ts files, letting no-code users pick which data to show."
+---
+
 # Loading Data with `loadData`
 
 The `loadData` function, called inside your `.emb.ts` files, is a powerful part of the Embeddable SDK. It lets you **load data** for your components (charts, controls, etc.) while giving no-code users the flexibility to **choose which data** they want displayed. This is key to building **reusable** and **configurable** components.
@@ -220,11 +224,14 @@ Depending on whether a filter applies to a dimension or measure, Embeddable tran
   
 - **`beforeDate`**: Property is strictly before a specified date/time.  
 - **`afterDate`**: Property is strictly after a specified date/time.
+- **`onTheDate`**: Property falls on a specified date.  
+- **`beforeOrOnDate`**: Property is before or on a specified date/time.  
+- **`afterOrOnDate`**: Property is after or on a specified date/time.
 
 ```ts
   {
     property: inputs.timeDimension, 
-    operator: 'beforeData',
+    operator: 'beforeDate',
     value: ["2025-01-01"] // an array of one element in YYYY-MM-DD format
   }
   ```

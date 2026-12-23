@@ -1,0 +1,112 @@
+---
+description: "Find embedded dashboards whose data queries failed in the last 24 hours with the Observability API, so you can spot and debug broken dashboards before your users report them."
+---
+
+# Observability API
+
+The **Observability API** tells you which of your embedded dashboards are **failing** — dashboards where at least one data query errored in the **last 24 hours** — along with how many sessions were affected and the errors behind them.
+
+Use it to:
+
+- **alert** your team when a dashboard starts failing (e.g. poll it from a cron job and post to Slack)
+- build an internal **health page** for your embedded analytics
+- **debug** a broken dashboard using the actual error messages and request IDs
+
+## Endpoint
+
+```
+GET https://api.<region>.embeddable.com/api/v1/observability/failing-dashboards
+```
+
+Learn more about specifying `region` [here](/deployment/deployment-regions).
+
+## Example Request
+
+```ts
+// Important: Always call this server-side, never from client-side code
+fetch('https://api.<region>.embeddable.com/api/v1/observability/failing-dashboards', {
+  method: 'GET',
+  headers: {
+    'Accept': 'application/json',
+    'Authorization': `Bearer ${apiKey}` // Keep your API key secure
+  }
+})
+  .then((res) => res.json())
+  .then(console.log);
+```
+
+## Example Response
+
+```json
+{
+  "dashboards": [
+    {
+      "embeddableId": "1e01b46f-809c-45d5-8c33-2b5f5d7502bc",
+      "embeddableSavedVersionId": "9b2c1e4a-3f6d-4c8e-a1b7-5d2e8f0c6a94",
+      "totalSessions": 42,
+      "failedSessions": 3,
+      "totalCubeRequests": 380,
+      "failedCubeRequests": 5,
+      "failedCubeRequestsDetail": [
+        {
+          "requestId": "4a752795-ee35-4e6d-9cf9-9972174a28cf",
+          "error": "{\"error\":\"Error: Query timeout\"}"
+        },
+        {
+          "requestId": "b3f1c8d2-7a4e-4f19-9c2b-1e6d5a8f3b70",
+          "error": "{\"error\":\"Error: Query timeout\"}"
+        },
+        {
+          "requestId": "e8a24f61-0d3b-4c7a-b5e9-6f1c2d9a4e83",
+          "error": "{\"error\":\"Error: column \\\"region\\\" does not exist\"}"
+        },
+        {
+          "requestId": "2c9d7e15-6b8f-4a3c-8e1d-0f4b7a2c9d56",
+          "error": "{\"error\":\"Error: column \\\"region\\\" does not exist\"}"
+        },
+        {
+          "requestId": "71f5a3b8-c2e9-4d06-a8f7-3b1e9c5d2a14",
+          "error": "{\"error\":\"Error: Connection refused\"}"
+        }
+      ],
+      "lastFailedRequestAt": "2026-12-10T10:00:00Z"
+    }
+  ]
+}
+```
+
+If nothing failed in the last 24 hours, `dashboards` is an empty array.
+
+## Field Reference
+
+Each entry covers one [Embeddable](/deployment/embeddables-api) at one [saved version](/deployment/versions), over a **sliding 24-hour window** ending at the time of the request. Only entries with at least one failed request are returned.
+
+- **`embeddableId`** — the ID of the Embeddable (dashboard).
+- **`embeddableSavedVersionId`** — the [saved version](/deployment/versions) that was rendered. A dashboard failing on several versions appears once per version. May be `null`.
+- **`totalSessions`** — dashboard sessions (one per dashboard load) that ran at least one query in the window.
+- **`failedSessions`** — sessions in which at least one query failed. Compare with `totalSessions` to see how many of your users were affected.
+- **`totalCubeRequests`** — data queries the dashboard sent to your [data models](/data-modeling/introduction) in the window.
+- **`failedCubeRequests`** — how many of those queries failed.
+- **`failedCubeRequestsDetail`** — up to **20** failed queries:
+  - **`requestId`** — the query's ID. Include it when contacting support.
+  - **`error`** — the error returned for the query, truncated to 500 characters.
+- **`lastFailedRequestAt`** — when the most recent failed query finished.
+
+<Callout emoji="💡">
+  Data arrives with a short delay, so a query that failed seconds ago may not show up yet.
+</Callout>
+
+## Errors
+
+| Status | Meaning |
+|--------|---------|
+| `200 OK` | The body contains the failing dashboards (possibly none). |
+| `401 Unauthorized` | Missing or invalid API key. |
+
+## Related Topics
+
+<CardGrid>
+  <LinkCard title="Embeddables API" href="/deployment/embeddables-api" icon="📋">Look up the names of the dashboards behind each `embeddableId`.</LinkCard>
+  <LinkCard title="Saved versions" href="/deployment/versions" icon="🏷️">What `embeddableSavedVersionId` refers to.</LinkCard>
+  <LinkCard title="Data modeling" href="/data-modeling/introduction" icon="🧊">Where the failing queries are defined.</LinkCard>
+</CardGrid>

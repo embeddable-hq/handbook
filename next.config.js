@@ -32,6 +32,8 @@ module.exports = withNextra({
   },
   async redirects() {
     return [
+      { source: '/contact', destination: 'https://embeddable.com/', permanent: true },
+      { source: '/roadmap', destination: 'https://roadmap.embeddable.com/roadmap', permanent: true },
       {
         source: "/dashboards/custom-canvas",
         destination: "/self-serve/custom-canvas/introduction",
@@ -39,6 +41,11 @@ module.exports = withNextra({
       },
       {
         source: "/dashboards/starter-components",
+        destination: "/component-libraries/remarkable-pro/introduction",
+        permanent: true,
+      },
+      {
+        source: "/component-libraries/remarkable-pro",
         destination: "/component-libraries/remarkable-pro/introduction",
         permanent: true,
       },
