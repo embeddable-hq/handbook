@@ -85,6 +85,7 @@ curl -X POST https://api.<region>.embeddable.com/api/v1/llm-config \
 | `maxTokens`          | integer | No       | Maximum tokens generated per response. Provider default when omitted.                                                                                                            |
 | `systemPrompt`       | string  | No       | Prepended to every conversation to steer the assistant's tone and behavior.                                                                                                      |
 | `userCreditsEnabled` | boolean | No       | Turns on per-user spending limits. Default `false`. See [User credits](#user-credits).                                                                                           |
+| `chatHistoryEnabled` | boolean | No       | Stores each user's chats so they can reopen them later. Default `false`. See [Chat history](#chat-history).                                                                      |
 
 To check the current config, call `GET /api/v1/llm-config` (the API key is masked in the response). It returns `404` if none is set.
 
@@ -276,6 +277,37 @@ There is no "add" call. To add on top of what is left:
 1. `GET` the user and read `currentBalanceUsd`.
 2. Add your amount.
 3. `POST` the total.
+
+## Chat history
+
+By default, a chat lives only in the browser and is lost on reload. With chat history on, Embeddable stores each end user's chats, so they can reopen them later, on any browser or device.
+
+### Turn it on
+
+Set `chatHistoryEnabled: true` when you [save your LLM configuration](#save-your-llm-configuration).
+
+- **Off (default)** — chats are not stored. A reload starts a new chat.
+- **On** — the chat shows a list of the user's past chats for the dashboard. Users can open, search, rename and delete them.
+
+### How it works
+
+- A chat belongs to one dashboard (`embeddableId`), one `user` and one `securityContext`, all taken from the user's [security token](/deployment/tokens-api). A user sees a chat only if all three match.
+- Users who share the same `user` and `securityContext` see each other's chats. Give each person their own `user`.
+- The same `user` with a different `securityContext` sees a different list.
+- `roles` and `environment` don't affect which chats a user sees.
+- Charts in a reopened chat show the data saved when the answer was given. They don't re-run the query.
+
+<Callout type="warning" emoji="⚠️">
+  **Keep the security context stable.** If a user's `securityContext` changes,
+  their past chats no longer show (they are hidden, not shown to anyone else).
+  Put only stable values in it, such as user, team or tenant ids. Don't put
+  values that change between sessions: dates, filter selections, session ids
+  or locations.
+</Callout>
+
+### Deleted chats
+
+Chats are kept until the user deletes them. A deleted chat disappears for the user at once, but Embeddable keeps a copy for a limited time before it is removed for good. To have a user's chats removed for good (e.g. a GDPR request), contact Embeddable support.
 
 ## The end-user experience
 
